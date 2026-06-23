@@ -1,5 +1,5 @@
 tunnel: servicepui
-credentials-file: C:\Users\RAFAEL\.cloudflared\65bb6408-0408-411a-a88b-187862b09cf7.json
+credentials-file: C:\credentials\65bb6408-0408-411a-a88b-187862b09cf7.json
 
 # Usa HTTP/2 (compatible con la mayoría de clientes)
 protocol: http2
@@ -7,7 +7,9 @@ proxy_icmp: false
 
 ingress:
   - hostname: www.balorfinanciera.com.mx
-    service: http://127.0.0.1:5000
+    service: http://webhook:5000
   - hostname: balorfinanciera.com.mx
-    service: http://127.0.0.1:5000
+    service: http://webhook:5000
   - service: http_status:404
+
+  #.\cloudflared.exe --config config.yml tunnel run
